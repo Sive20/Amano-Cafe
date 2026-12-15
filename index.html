@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amano Cafe | Cafe, Restaurant and VIP Lounge in Ngcobo</title>
+  <meta name="description" content="Amano Cafe in Ngcobo, Eastern Cape: coffee, meals, drinks and a VIP lounge. Book a table online.">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600&family=Outfit:wght@300;400;500&family=Yellowtail&display=swap" rel="stylesheet">
+
+  <!--
+  ============================================================
+  HOW TO EDIT THIS WEBSITE
+  ============================================================
+  PICTURES:  Put your photo in the "images" folder, then change the
+             file name in the src="images/..." part. Search for the
+             words "CHANGE PICTURE" to find every picture spot.
+  TEXT:      Search for the text you want to change and retype it.
+  MENU:      Search for "MENU SECTION".
+  EVENTS:    Search for "EVENTS SECTION".
+  HOURS:     Search for "OPENING HOURS".
+  COLOURS:   Search for "COLOURS" in the style area below.
+  ============================================================
+  -->
+
+  <style>
+    /* ================= COLOURS (change these to restyle the site) ================= */
+    :root {
+      --ink: #13201a;      /* dark green-black */
+      --moss: #1f3328;     /* deep green */
+      --lime: #8fd43c;     /* Amano lime green */
+      --leaf: #e4eed6;     /* soft light green */
+      --cream: #f6f4ee;    /* page background */
+    }
+
+    /* ================= GENERAL ================= */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+    }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+    body {
+      font-family: Outfit, system-ui, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    a {
+      color: inherit;
+    }
+    h1, h2, h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      text-align: center;
+    }
+    section {
+      padding: 90px 20px;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: auto;
+    }
+    .subtitle {
+      text-align: center;
+      max-width: 560px;
+      margin: 14px auto 0;
+      opacity: 0.75;
+    }
+    :focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 3px;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 26px;
+      border-radius: 99px;
+      border: 0;
+      font: 500 1rem Outfit, sans-serif;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-lime  { background: var(--lime); color: var(--ink); }
+    .btn-dark  { background: var(--ink); color: #fff; }
+    .btn-ghost { border: 1px solid rgba(255, 255, 255, 0.6); color: #fff; }
+    .btn-line  { border: 1px solid rgba(19, 32, 26, 0.25); background: none; }
+    .button-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    /* ================= LOGO (green script + white CAFE) ================= */
+    .logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1;
+      text-decoration: none;
+    }
+    .logo b {
+      font: 400 3rem Yellowtail, cursive;
+      color: var(--lime);
+    }
+    .logo i {
+      font: 300 0.75rem Outfit, sans-serif;
+      font-style: normal;
+      letter-spacing: 0.5em;
+      padding-left: 0.5em;
+      color: #fff;
+    }
+    .logo-big b   { font-size: clamp(4.5rem, 14vw, 7.5rem); }
+    .logo-big i   { font-size: clamp(1rem, 3vw, 1.3rem); }
+    .logo-small b { font-size: 2rem; }
+    .logo-small i { font-size: 0.6rem; }
+
+    /* ================= NAVIGATION BAR ================= */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      transition: 0.3s;
+    }
+    header.solid {
+      background: rgba(19, 32, 26, 0.95);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+    nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav ul {
+      display: flex;
+      gap: 26px;
+      list-style: none;
+      padding: 0;
+    }
+    nav ul a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    nav ul a:hover {
+      color: var(--lime);
+    }
+    #burger {
+      display: none;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+    }
+
+    /* ================= HERO (top of page) ================= */
+    #top {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      /* CHANGE PICTURE: hero background photo is on the next line */
+      background:
+        linear-gradient(rgba(19,32,26,0.8), rgba(19,32,26,0.6), rgba(19,32,26,0.94)),
+        url(images/front.jpg) center / cover;
+    }
+    #top h1 {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin: 28px auto 0;
+      max-width: 760px;
+    }
+    #top p {
+      max-width: 520px;
+      margin: 16px auto 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    #top .button-row {
+      justify-content: center;
+    }
+
+    /* Loading screen */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: var(--ink);
+      z-index: 99;
+      display: grid;
+      place-items: center;
+      transition: opacity 0.6s;
+    }
+
+    /* ================= ABOUT ================= */
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .two-columns h2 {
+      text-align: left;
+    }
+    .two-columns > img {
+      border-radius: 28px;
+      height: 380px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 50px;
+    }
+    .card {
+      background: rgba(228, 238, 214, 0.6);
+      border-radius: 24px;
+      padding: 28px;
+    }
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    /* ================= MENU ================= */
+    #menu {
+      background: var(--moss);
+      color: #fff;
+    }
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin: 34px 0;
+    }
+    .menu-tabs button {
+      border: 0;
+      border-radius: 99px;
+      padding: 9px 18px;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      font: 400 0.9rem Outfit, sans-serif;
+      cursor: pointer;
+    }
+    .menu-tabs button.active {
+      background: var(--lime);
+      color: var(--ink);
+    }
+    .menu-group {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .menu-group.active {
+      display: grid;
+    }
+    .menu-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 16px;
+      display: flex;
+      gap: 14px;
+    }
+    .menu-item img {
+      width: 100px;
+      height: 100px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .menu-item .info {
+      flex: 1;
+    }
+    .menu-item h3 {
+      font-size: 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .menu-item .price {
+      color: var(--lime);
+      font: 400 1rem Outfit, sans-serif;
+      white-space: nowrap;
+    }
+    .menu-item p {
+      opacity: 0.7;
+    }
+    .menu-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      opacity: 0.7;
+    }
+
+    /* ================= FORMS ================= */
+    .box {
+      background: #fff;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.13);
+      max-width: 760px;
+      margin: 40px auto 0;
+    }
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    form .full {
+      grid-column: 1 / -1;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid rgba(19, 32, 26, 0.25);
+      border-radius: 10px;
+      font: inherit;
+      background: #fff;
+    }
+    .error {
+      color: #b00020;
+      font-size: 0.8rem;
+      min-height: 1em;
+    }
+    .message {
+      grid-column: 1 / -1;
+      padding: 16px;
+      border-radius: 12px;
+      display: none;
+    }
+    .message.ok  { display: block; background: var(--leaf); }
+    .message.bad { display: block; background: #fde8ea; color: #7a0016; }
+
+    /* ================= VIP LOUNGE ================= */
+    #vip {
+      color: #fff;
+      /* CHANGE PICTURE: VIP background photo is on the next line */
+      background:
+        linear-gradient(rgba(19,32,26,0.9), rgba(19,32,26,0.95)),
+        url(images/terrace.jpg) center / cover;
+    }
+    #vip .two-columns {
+      align-items: start;
+    }
+    #vip ul {
+      margin: 18px 0 0 20px;
+    }
+    #vip .box {
+      margin: 0;
+      color: var(--ink);
+    }
+
+    /* ================= EVENTS ================= */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 34px;
+    }
+    .event-card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+    .event-card img {
+      height: 220px;
+      width: 100%;
+      object-fit: cover;
+    }
+    .event-card .text {
+      padding: 20px;
+    }
+    .no-events {
+      background: rgba(228, 238, 214, 0.6);
+      border-radius: 24px;
+      padding: 36px;
+      text-align: center;
+      max-width: 560px;
+      margin: 34px auto 0;
+    }
+
+    /* ================= GALLERY ================= */
+    #gallery {
+      background: rgba(228, 238, 214, 0.5);
+    }
+    .gallery {
+      columns: 3 260px;
+      column-gap: 14px;
+      margin-top: 40px;
+    }
+    .gallery figure {
+      margin: 0 0 14px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+    .gallery img {
+      width: 100%;
+      transition: 0.5s;
+    }
+    .gallery figure:hover img {
+      transform: scale(1.06);
+    }
+    .gallery figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px;
+      color: #fff;
+      background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .gallery figure:hover figcaption {
+      opacity: 1;
+    }
+
+    /* Photo pop-up (lightbox) */
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #lightbox.open {
+      display: flex;
+    }
+    #lightbox img {
+      max-height: 88vh;
+      border-radius: 10px;
+    }
+    #lightbox button {
+      position: absolute;
+      background: none;
+      border: 0;
+      color: #fff;
+      font-size: 2.6rem;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    /* ================= CONTACT ================= */
+    dl div {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(19, 32, 26, 0.1);
+      max-width: 380px;
+    }
+    iframe {
+      width: 100%;
+      height: 260px;
+      border: 0;
+      border-radius: 18px;
+      margin-top: 20px;
+    }
+    footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 48px 20px;
+    }
+    #whatsapp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 30;
+      background: #25d366;
+      color: #fff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ================= PHONES AND TABLETS ================= */
+    @media (max-width: 900px) {
+      #burger { display: block; }
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--ink);
+        flex-direction: column;
+        gap: 0;
+        padding: 0 20px 14px;
+      }
+      nav ul.open { display: flex; }
+      nav ul a {
+        display: block;
+        padding: 14px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+    }
+    @media (max-width: 800px) {
+      .two-columns, .cards, .menu-group.active { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      form { grid-template-columns: 1fr; }
+      .box { padding: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Loading screen -->
+  <div id="loader"><span class="logo logo-big"><b>Amano</b><i>CAFE</i></span></div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header>
+    <nav aria-label="Main">
+      <a href="#top" class="logo logo-small" aria-label="Amano Cafe home"><b>Amano</b><i>CAFE</i></a>
+      <button id="burger" aria-label="Open menu">&#9776;</button>
+      <ul id="links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#book">Book a Table</a></li>
+        <li><a href="#vip">VIP Lounge</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <!-- CHANGE PICTURE: the hero photo is set in the CSS above (search "url(images/front.jpg)") -->
+    <section id="top">
+      <div class="wrap">
+        <span class="logo logo-big"><b>Amano</b><i>CAFE</i></span>
+        <h1>Good food. Great moments.<br>The Amano Experience.</h1>
+        <p>Coffee, meals, drinks and a VIP lounge for celebrations, in the heart of Ngcobo.</p>
+        <div class="button-row">
+          <a class="btn btn-lime" href="#menu">Explore Our Menu</a>
+          <a class="btn btn-ghost" href="#book">Book a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about">
+      <div class="wrap">
+        <div class="two-columns">
+          <div>
+            <h2>More than a meal. A place to meet, celebrate and stay a while.</h2>
+            <p style="margin-top: 18px; font-size: 1.1rem; opacity: 0.8;">
+              Amano is where Ngcobo comes for great food and good coffee, and where birthdays,
+              gatherings and music nights find a home. Three experiences, one address.
+            </p>
+          </div>
+          <!-- CHANGE PICTURE: About photo -->
+          <img src="images/terrace.jpg" alt="Amano Cafe outdoor terrace" loading="lazy">
+        </div>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Amano Cafe</h3>
+            <p>Coffee, breakfast and relaxed daytime dining.</p>
+          </div>
+          <div class="card">
+            <h3>Amano Restaurant</h3>
+            <p>Meals for lunch and dinner, with drinks to match.</p>
+          </div>
+          <div class="card">
+            <h3>Amano VIP Lounge</h3>
+            <p>Entertainment, parties and social evenings.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= MENU SECTION ================= -->
+    <!--
+      HOW TO EDIT THE MENU:
+      1. To CHANGE a dish: retype its name, description or price below.
+      2. To ADD a dish: copy a whole <article class="menu-item"> ... </article> block
+         and paste it inside the right category.
+      3. To ADD a photo to a dish: add this line as the first thing inside the article:
+         <img src="images/your-photo.jpg" alt="Dish name">
+      4. Price: type like R35. Use "Ask in store" if the price is not confirmed.
+    -->
+    <section id="menu">
+      <div class="wrap">
+        <h2>Our Menu</h2>
+        <p class="subtitle">A taste of what we serve. Our full menu is being added, so ask our team about today's offering.</p>
+
+        <!-- Category buttons: data-target must match the id of the group below -->
+        <div class="menu-tabs">
+          <button class="active" data-target="cat-breakfast">Breakfast</button>
+          <button data-target="cat-brunch">Brunch</button>
+          <button data-target="cat-mains">Main Meals</button>
+          <button data-target="cat-pasta">Pasta</button>
+          <button data-target="cat-light">Light Meals</button>
+          <button data-target="cat-coffee">Coffee &amp; Hot Beverages</button>
+          <button data-target="cat-cold">Cold Drinks</button>
+          <button data-target="cat-alcohol">Alcoholic Beverages</button>
+        </div>
+
+        <!-- BREAKFAST -->
+        <div class="menu-group active" id="cat-breakfast">
+          <article class="menu-item">
+            <div class="info">
+              <h3>Full Breakfast <span class="price">Ask in store</span></h3>
+              <p>A hearty cooked breakfast to start your day.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- BRUNCH -->
+        <div class="menu-group" id="cat-brunch">
+          <p class="menu-empty">This section is being finalised. <a style="color: var(--lime);" href="https://wa.me/27604674939">Ask us on WhatsApp</a>.</p>
+        </div>
+
+        <!-- MAIN MEALS -->
+        <div class="menu-group" id="cat-mains">
+          <article class="menu-item">
+            <!-- CHANGE PICTURE: dish photo -->
+            <img src="images/burger.jpg" alt="Burger with egg and bacon" loading="lazy">
+            <div class="info">
+              <h3>Burgers &amp; Chips <span class="price">Ask in store</span></h3>
+              <p>Sesame bun burger with egg, bacon and cheese, served with chips and a dipping sauce.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- PASTA -->
+        <div class="menu-group" id="cat-pasta">
+          <article class="menu-item">
+            <div class="info">
+              <h3>Creamy Chicken &amp; Mushroom Pasta <span class="price">Ask in store</span></h3>
+              <p>Pasta in a creamy chicken and mushroom sauce.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- LIGHT MEALS -->
+        <div class="menu-group" id="cat-light">
+          <p class="menu-empty">This section is being finalised. <a style="color: var(--lime);" href="https://wa.me/27604674939">Ask us on WhatsApp</a>.</p>
+        </div>
+
+        <!-- COFFEE AND HOT BEVERAGES -->
+        <div class="menu-group" id="cat-coffee">
+          <article class="menu-item">
+            <div class="info">
+              <h3>Cappuccino <span class="price">≈ R35</span></h3>
+              <p>Freshly made cappuccino.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- COLD DRINKS -->
+        <div class="menu-group" id="cat-cold">
+          <p class="menu-empty">This section is being finalised. <a style="color: var(--lime);" href="https://wa.me/27604674939">Ask us on WhatsApp</a>.</p>
+        </div>
+
+        <!-- ALCOHOLIC BEVERAGES -->
+        <div class="menu-group" id="cat-alcohol">
+          <article class="menu-item">
+            <div class="info">
+              <h3>Beers <span class="price">Ask in store</span></h3>
+              <p>A selection of beers. Ask our team what is on offer.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TABLE BOOKING ================= -->
+    <section id="book">
+      <div class="wrap">
+        <h2>Book a Table</h2>
+        <p class="subtitle">Send your request and we will contact you to confirm. Your table is only booked once Amano Cafe confirms it.</p>
+        <div class="box">
+          <form id="bookForm" data-table="bookings" novalidate>
+            <div><label for="b1">Full name</label><input id="b1" name="name" required><div class="error"></div></div>
+            <div><label for="b2">Phone number</label><input id="b2" name="phone" type="tel" required><div class="error"></div></div>
+            <div><label for="b3">Email (optional)</label><input id="b3" name="email" type="email"><div class="error"></div></div>
+            <div><label for="b4">Number of guests</label><input id="b4" name="guests" type="number" min="1" max="100" required><div class="error"></div></div>
+            <div><label for="b5">Date</label><input id="b5" name="date" type="date" required><div class="error"></div></div>
+            <div><label for="b6">Preferred time</label><select id="b6" name="time" required></select><div class="error"></div></div>
+            <div class="full">
+              <label for="b7">Seating (optional)</label>
+              <select id="b7" name="seating">
+                <option value="">No preference</option>
+                <option>Indoor</option>
+                <option>Outdoor terrace</option>
+                <option>VIP Lounge</option>
+              </select>
+            </div>
+            <div class="full"><label for="b8">Special requests (optional)</label><textarea id="b8" name="requests" rows="3"></textarea></div>
+            <div class="message"></div>
+            <button class="btn btn-dark full" type="submit">Confirm Reservation Request</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIP LOUNGE ================= -->
+    <!-- CHANGE PICTURE: VIP background is set in the CSS above (search "url(images/terrace.jpg)") -->
+    <section id="vip">
+      <div class="wrap two-columns">
+        <div>
+          <h2 style="text-align: left;">The Amano VIP Lounge</h2>
+          <p style="margin-top: 18px; font-size: 1.1rem; opacity: 0.85;">Your own space for the nights worth remembering.</p>
+          <ul>
+            <li>Private celebrations</li>
+            <li>Birthday parties</li>
+            <li>Social gatherings</li>
+            <li>Music activations</li>
+            <li>Special occasions</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3 style="margin-bottom: 16px;">Enquire about the lounge</h3>
+          <form id="vipForm" data-table="enquiries" data-kind="vip" novalidate>
+            <div><label for="v1">Full name</label><input id="v1" name="name" required><div class="error"></div></div>
+            <div><label for="v2">Phone number</label><input id="v2" name="phone" type="tel" required><div class="error"></div></div>
+            <div><label for="v3">Event date (optional)</label><input id="v3" name="date" type="date"><div class="error"></div></div>
+            <div><label for="v4">Expected guests (optional)</label><input id="v4" name="guests" type="number" min="1"><div class="error"></div></div>
+            <div class="full"><label for="v5">Tell us about your event</label><textarea id="v5" name="message" rows="3" required></textarea><div class="error"></div></div>
+            <div class="message"></div>
+            <button class="btn btn-dark full" type="submit">Send Enquiry</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EVENTS SECTION ================= -->
+    <!--
+      HOW TO ADD AN EVENT:
+      1. Delete the grey "No events" box below.
+      2. Remove the <!-- and --> around the event template.
+      3. Retype the date, title and description. Copy the block again for more events.
+      4. CHANGE PICTURE: put the poster in the images folder and change the file name.
+    -->
+    <section id="events">
+      <div class="wrap">
+        <h2>Events &amp; Celebrations</h2>
+
+        <div class="no-events">
+          <p>No events are scheduled right now. Follow us on Facebook to be first to hear about parties, music nights and promotions.</p>
+          <p style="margin-top: 18px;">
+            <a class="btn btn-dark" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61563512923504">Follow on Facebook</a>
+          </p>
+        </div>
+
+        <!-- EVENT TEMPLATE (remove this line to activate)
+        <div class="events-grid">
+          <article class="event-card">
+            <img src="images/poster.jpg" alt="Event poster">
+            <div class="text">
+              <small>Saturday, 15 January 2027</small>
+              <h3>Event title here</h3>
+              <p>Short description of the event.</p>
+            </div>
+          </article>
+        </div>
+        (remove this line to activate) -->
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <!--
+      HOW TO ADD A PHOTO: copy one whole <figure> ... </figure> block, paste it
+      below, and change the file name and the words. The photo pop-up works automatically.
+    -->
+    <section id="gallery">
+      <div class="wrap">
+        <h2>Gallery</h2>
+        <div class="gallery">
+
+          <figure>
+            <!-- CHANGE PICTURE -->
+            <img src="images/front.jpg" alt="Amano Cafe entrance" loading="lazy">
+            <figcaption>Exterior</figcaption>
+          </figure>
+
+          <figure>
+            <!-- CHANGE PICTURE -->
+            <img src="images/table.jpg" alt="Steak, burgers, chips and cocktails" loading="lazy">
+            <figcaption>Food &amp; drinks</figcaption>
+          </figure>
+
+          <figure>
+            <!-- CHANGE PICTURE -->
+            <img src="images/terrace.jpg" alt="Outdoor terrace with wooden benches" loading="lazy">
+            <figcaption>Exterior</figcaption>
+          </figure>
+
+          <figure>
+            <!-- CHANGE PICTURE -->
+            <img src="images/burger.jpg" alt="Burger with egg and bacon" loading="lazy">
+            <figcaption>Food &amp; drinks</figcaption>
+          </figure>
+
+          <figure>
+            <!-- CHANGE PICTURE -->
+            <img src="images/sign.jpg" alt="Amano Cafe sign on timber cladding" loading="lazy">
+            <figcaption>Exterior</figcaption>
+          </figure>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT AND LOCATION ================= -->
+    <section id="contact">
+      <div class="wrap">
+        <h2>Find Us</h2>
+        <div class="two-columns" style="margin-top: 44px; align-items: start;">
+          <div>
+            <p style="font-size: 1.1rem;">52 Church St, Ngcobo, 5050, South Africa</p>
+            <div class="button-row" style="margin-top: 20px;">
+              <a class="btn btn-dark" href="tel:+27604674939">Call 060 467 4939</a>
+              <a class="btn btn-dark" href="tel:+27725932345">Call 072 593 2345</a>
+              <a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/27604674939">WhatsApp 060 467 4939</a>
+              <a class="btn btn-line" target="_blank" rel="noopener" href="https://wa.me/27725932345">WhatsApp 072 593 2345</a>
+              <a class="btn btn-lime" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Amano%20Cafe%2C%2052%20Church%20St%2C%20Ngcobo%2C%205050%2C%20South%20Africa">Get directions</a>
+              <a class="btn btn-line" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61563512923504">Facebook</a>
+            </div>
+
+            <!-- ================= OPENING HOURS (edit the times here) ================= -->
+            <h3 style="margin-top: 30px;">Opening hours</h3>
+            <dl style="margin-top: 10px;">
+              <div><dt>Monday</dt><dd>Please call to confirm</dd></div>
+              <div><dt>Tuesday</dt><dd>08:00 – 21:00</dd></div>
+              <div><dt>Wednesday</dt><dd>08:00 – 21:00</dd></div>
+              <div><dt>Thursday</dt><dd>08:00 – 21:00</dd></div>
+              <div><dt>Friday</dt><dd>08:00 – 21:00</dd></div>
+              <div><dt>Saturday</dt><dd>08:00 – 21:00</dd></div>
+              <div><dt>Sunday</dt><dd>Please call to confirm</dd></div>
+            </dl>
+            <p style="font-size: 0.85rem; opacity: 0.6; margin-top: 6px;">Hours are provisional. Please call to confirm.</p>
+
+            <iframe title="Amano Cafe on Google Maps" loading="lazy"
+              src="https://www.google.com/maps?q=Amano%20Cafe%2C%2052%20Church%20St%2C%20Ngcobo%2C%205050&output=embed"></iframe>
+          </div>
+
+          <div class="box" style="margin: 0;">
+            <h3 style="margin-bottom: 16px;">Send us a message</h3>
+            <form id="contactForm" data-table="enquiries" data-kind="contact" novalidate>
+              <div><label for="c1">Full name</label><input id="c1" name="name" required><div class="error"></div></div>
+              <div><label for="c2">Phone number</label><input id="c2" name="phone" type="tel" required><div class="error"></div></div>
+              <div class="full"><label for="c3">Message</label><textarea id="c3" name="message" rows="4" required></textarea><div class="error"></div></div>
+              <div class="message"></div>
+              <button class="btn btn-dark full" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer>
+    <span class="logo"><b>Amano</b><i>CAFE</i></span>
+    <p style="margin-top: 14px;">52 Church St, Ngcobo, 5050, South Africa</p>
+    <p style="margin-top: 6px;"><a href="https://www.facebook.com/profile.php?id=61563512923504" target="_blank" rel="noopener">Facebook</a></p>
+    <p style="margin-top: 18px; font-size: 0.85rem;">© <span id="year"></span> Amano Cafe</p>
+  </footer>
+
+  <!-- WhatsApp floating button -->
+  <a id="whatsapp-float" href="https://wa.me/27604674939?text=Hi%20Amano%20Cafe!" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">&#9742;</a>
+
+  <!-- Photo pop-up (lightbox) -->
+  <div id="lightbox" role="dialog" aria-modal="true">
+    <button id="lb-close" style="top: 10px; right: 14px;" aria-label="Close">&times;</button>
+    <button id="lb-prev" style="left: 6px;" aria-label="Previous photo">&#8249;</button>
+    <img id="lb-image" alt="">
+    <button id="lb-next" style="right: 6px;" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script>
+    /* ============ SETTINGS (you can change these) ============ */
+    var WHATSAPP_NUMBER = "27604674939";   // number that receives booking messages
+    var SUPABASE_URL = "";                 // optional: paste Supabase URL to save bookings online
+    var SUPABASE_KEY = "";                 // optional: paste Supabase anon key
+    /* ========================================================= */
+
+    var $ = function (s) { return document.querySelector(s); };
+
+    // Footer year, loading screen, sticky bar, mobile menu
+    $("#year").textContent = new Date().getFullYear();
+    window.addEventListener("load", function () {
+      var l = $("#loader");
+      l.style.opacity = 0;
+      setTimeout(function () { l.remove(); }, 600);
+    });
+    window.addEventListener("scroll", function () {
+      $("header").classList.toggle("solid", window.scrollY > 40);
+    });
+    $("#burger").onclick = function () { $("#links").classList.toggle("open"); };
+    document.querySelectorAll("#links a").forEach(function (a) {
+      a.onclick = function () { $("#links").classList.remove("open"); };
+    });
+
+    // Menu category buttons
+    document.querySelectorAll(".menu-tabs button").forEach(function (btn) {
+      btn.onclick = function () {
+        document.querySelectorAll(".menu-tabs button").forEach(function (b) { b.classList.remove("active"); });
+        document.querySelectorAll(".menu-group").forEach(function (g) { g.classList.remove("active"); });
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.target).classList.add("active");
+      };
+    });
+
+    // Photo pop-up: uses every photo inside the Gallery automatically
+    var photos = Array.from(document.querySelectorAll(".gallery img"));
+    var current = 0;
+    function openPhoto(i) {
+      current = (i + photos.length) % photos.length;
+      $("#lb-image").src = photos[current].src;
+      $("#lb-image").alt = photos[current].alt;
+      $("#lightbox").classList.add("open");
+    }
+    photos.forEach(function (p, i) { p.parentElement.onclick = function () { openPhoto(i); }; });
+    $("#lb-close").onclick = function () { $("#lightbox").classList.remove("open"); };
+    $("#lb-prev").onclick = function () { openPhoto(current - 1); };
+    $("#lb-next").onclick = function () { openPhoto(current + 1); };
+    $("#lightbox").onclick = function (e) { if (e.target.id === "lightbox") $("#lightbox").classList.remove("open"); };
+    document.addEventListener("keydown", function (e) {
+      if (!$("#lightbox").classList.contains("open")) return;
+      if (e.key === "Escape") $("#lightbox").classList.remove("open");
+      if (e.key === "ArrowRight") openPhoto(current + 1);
+      if (e.key === "ArrowLeft") openPhoto(current - 1);
+    });
+
+    // Booking times: every 30 minutes from 08:00 to 21:00 (change 480 and 1260 to alter)
+    var timeBox = $("#b6");
+    timeBox.innerHTML = '<option value="">Select...</option>';
+    for (var m = 480; m <= 1260; m += 30) {
+      var hh = String(Math.floor(m / 60)).padStart(2, "0");
+      timeBox.innerHTML += "<option>" + hh + ":" + (m % 60 ? "30" : "00") + "</option>";
+    }
+    var today = new Date().toISOString().slice(0, 10);
+    $("#b5").min = today;
+    $("#v3").min = today;
+
+    // Forms: check the answers, then save online (if Supabase is set) or open WhatsApp.
+    // It never shows a fake "success" message.
+    var FIELD_NAMES = {
+      bookings:  { name: "name", phone: "phone", email: "email", guests: "guests", date: "date", time: "time", seating: "seating", requests: "requests" },
+      enquiries: { name: "name", phone: "phone", message: "message", guests: "guests", date: "event_date" }
+    };
+    document.querySelectorAll("form").forEach(function (form) {
+      form.addEventListener("submit", async function (ev) {
+        ev.preventDefault();
+        var valid = true, data = {}, msg = form.querySelector(".message");
+        msg.className = "message";
+
+        form.querySelectorAll("input, select, textarea").forEach(function (el) {
+          var err = el.parentElement.querySelector(".error"), problem = "", v = el.value.trim();
+          if (el.required && !v) problem = "This field is required";
+          else if (el.type === "tel" && v && !/^[+0-9 ()-]{9,16}$/.test(v)) problem = "Enter a valid phone number";
+          else if (el.type === "email" && v && !/^\S+@\S+\.\S+$/.test(v)) problem = "Enter a valid email address";
+          else if (el.type === "date" && v && v < today) problem = "Choose today or a later date";
+          if (err) err.textContent = problem;
+          if (problem) valid = false;
+          if (v) data[el.name] = v;
+        });
+        if (!valid) return;
+
+        var intro = form.id === "bookForm" ? "Hi Amano Cafe, I'd like to book a table." :
+                    form.dataset.kind === "vip" ? "Hi Amano Cafe, VIP Lounge enquiry." : "Hi Amano Cafe,";
+        var lines = Object.keys(data).map(function (k) { return k + ": " + data[k]; });
+        var wa = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(intro + "\n" + lines.join("\n"));
+
+        if (SUPABASE_URL && SUPABASE_KEY) {
+          var row = {};
+          for (var k in data) row[FIELD_NAMES[form.dataset.table][k]] = (k === "guests") ? Number(data[k]) : data[k];
+          if (form.dataset.kind) row.kind = form.dataset.kind;
+          try {
+            var r = await fetch(SUPABASE_URL + "/rest/v1/" + form.dataset.table, {
+              method: "POST",
+              headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+              body: JSON.stringify(row)
+            });
+            if (!r.ok) throw new Error("failed");
+            form.reset();
+            msg.className = "message ok";
+            msg.textContent = "Request received. Amano Cafe will contact you to confirm. It is not confirmed until you hear from us.";
+          } catch (e) {
+            msg.className = "message bad";
+            msg.innerHTML = 'We could not send your request. Nothing was saved. <a href="' + wa + '" target="_blank">Send it on WhatsApp instead</a>.';
+          }
+          return;
+        }
+
+        window.open(wa, "_blank");
+        msg.className = "message ok";
+        msg.innerHTML = 'Your request is ready in WhatsApp. Press <b>Send</b> there to complete it. <a href="' + wa + '" target="_blank">Open WhatsApp again</a>.';
+      });
+    });
+  </script>
+</body>
+</html>
